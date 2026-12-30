@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Универсальный загрузчик — Официальный сайт</title>
+    <style>
+        :root {
+            --bg: #0f1115;
+            --card: #181b22;
+            --border: #2a2f3d;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --accent: #3fa63f;
+            --accent-hover: #338a33;
+        }
+        body.light {
+            --bg: #f4f5f7;
+            --card: #ffffff;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --muted: #64748b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.6; transition: 0.25s; }
+        .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+        header {
+            border-bottom: 1px solid var(--border);
+            padding: 18px 0;
+            position: sticky; top: 0; background: var(--bg); z-index: 10;
+        }
+        .nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .logo { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+        .badge { background: var(--accent); color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 99px; }
+        .nav-links { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+        .nav-links a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 14px; }
+        .nav-links a:hover { color: var(--text); }
+        .theme-btn {
+            background: var(--card); border: 1px solid var(--border); color: var(--text);
+            padding: 6px 12px; border-radius: 10px; cursor: pointer; font-size: 14px;
+        }
+        .hero { text-align: center; padding: 56px 0 40px; }
+        .hero h1 { font-size: clamp(28px, 5vw, 46px); font-weight: 800; margin-bottom: 16px; }
+        .hero p { color: var(--muted); font-size: 18px; max-width: 680px; margin: 0 auto 32px; }
+        .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px;
+            border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 15px; transition: 0.2s;
+        }
+        .btn-primary { background: var(--accent); color: #fff; }
+        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
+        .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+        .btn-secondary:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .section-title { font-size: 28px; font-weight: 800; text-align: center; margin: 48px 0 10px; }
+        .section-sub { text-align: center; color: var(--muted); margin-bottom: 28px; font-size: 15px; }
+        .single-card-wrap { max-width: 680px; margin: 24px auto 48px; }
+        .card {
+            background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+            padding: 32px; display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .card h2 { font-size: 24px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .ver { font-size: 13px; color: var(--accent); border: 1px solid var(--accent); padding: 2px 10px; border-radius: 8px; }
+        .card p { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
+        .features { list-style: none; margin-bottom: 26px; }
+        .features li { margin-bottom: 11px; font-size: 15px; padding-left: 24px; position: relative; }
+        .features li::before { content: "✓"; color: var(--accent); font-weight: bold; position: absolute; left: 0; }
+        .shot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 48px; }
+        .shot-img {
+            width: 100%; height: 220px; object-fit: contain; background: #101319; border-radius: 16px;
+            border: 1px solid var(--border); cursor: zoom-in; transition: 0.2s;
+        }
+        .shot-img:hover { transform: scale(1.02); border-color: var(--accent); }
+        .empty-shot {
+            grid-column: 1 / -1; text-align: center; padding: 32px; border-radius: 16px;
+            border: 1px dashed var(--border); color: var(--muted); font-size: 14px;
+        }
+        .faq-wrap { max-width: 760px; margin: 0 auto 56px; }
+        details {
+            background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 16px 20px; margin-bottom: 12px;
+        }
+        summary { font-weight: 700; cursor: pointer; font-size: 15px; }
+        details p { margin-top: 10px; color: var(--muted); font-size: 14px; }
+        .feedback-box {
+            background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+            padding: 32px; max-width: 680px; margin: 0 auto 64px; text-align: center;
+        }
+        .feedback-box p { color: var(--muted); font-size: 14px; margin: 10px 0 20px; }
+        footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; color: var(--muted); font-size: 14px; }
+        footer a { color: var(--accent); text-decoration: none; }
+        #lightbox {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88);
+            z-index: 999; justify-content: center; align-items: center; padding: 20px; cursor: zoom-out;
+        }
+        #lightbox img { max-width: 95%; max-height: 92vh; border-radius: 14px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav">
+            <div class="logo">Универсальный загрузчик <span class="badge">Free & Open</span></div>
+            <div class="nav-links">
+                <a href="#versions">Скачать</a>
+                <a href="#screenshots">Скриншоты</a>
+                <a href="#faq">FAQ / Помощь</a>
+                <a href="#feedback">Обратная связь</a>
+                <a href="https://github.com/Marden-dotcom" target="_blank">GitHub</a>
+                <button class="theme-btn" onclick="document.body.classList.toggle('light')">🌓 Тема</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Скачивай видео, музыку и фото без ограничений</h1>
+            <p>Мощный офлайн медиа-комбайн для Windows без рекламы, лимитов и подписок.</p>
+            <div class="hero-btns">
+                <a class="btn btn-primary" id="hero-win-btn" href="https://github.com/Marden-dotcom/Downloader/releases" target="_blank">💻 Скачать для Windows</a>
+                <a class="btn btn-secondary" href="https://github.com/Marden-dotcom/Downloader" target="_blank">📂 Исходный код на GitHub</a>
+            </div>
+        </section>
+
+        <section id="versions" class="single-card-wrap">
+            <div class="card">
+                <div>
+                    <h2>💻 Версия для Windows <span class="ver" id="win-ver-badge">v2.0.0</span></h2>
+                    <p>Максимальный десктопный комбайн для работы с медиа, монтажом и воспроизведением.</p>
+                    <ul class="features">
+                        <li>Загрузка в 4K / 1080p / MP3 320 kbps с YouTube, VK, RuTube, TikTok, SoundCloud</li>
+                        <li>Встроенный видеоплеер с повтором A-B, аудиовизуализатор и встроенный браузер</li>
+                        <li>Пакетный конвертер (MP4, MP3, GIF, вертикальный 9:16, склейка, удаление тишины)</li>
+                        <li>Полная кастомизация интерфейса: 3-цветная палитра (Акцент, Фон, Текст) и темы</li>
+                        <li>Мгновенный запуск без установки и лишних служб в фоне</li>
+                    </ul>
+                </div>
+                <a class="btn btn-primary" id="card-win-btn" style="justify-content:center;" href="https://github.com/Marden-dotcom/Downloader/releases" target="_blank">⬇ Скачать для Windows</a>
+            </div>
+        </section>
+
+        <section id="screenshots">
+            <h2 class="section-title">Скриншоты интерфейса</h2>
+            <p class="section-sub">Нажмите на любой снимок, чтобы увеличить</p>
+            <div id="grid-win" class="shot-grid"><img src='static/screenshots/win_1.png' class='shot-img' alt='Скриншот' onclick='openLightbox(this.src)'><img src='static/screenshots/win_2.png' class='shot-img' alt='Скриншот' onclick='openLightbox(this.src)'><img src='static/screenshots/win_3.png' class='shot-img' alt='Скриншот' onclick='openLightbox(this.src)'><img src='static/screenshots/win_4.png' class='shot-img' alt='Скриншот' onclick='openLightbox(this.src)'><img src='static/screenshots/win_5.png' class='shot-img' alt='Скриншот' onclick='openLightbox(this.src)'></div>
+        </section>
+
+        <section id="faq" class="faq-wrap">
+            <h2 class="section-title">Частые вопросы и решение проблем (FAQ)</h2>
+            <p class="section-sub">Ответы на популярные вопросы перед запуском</p>
+
+            <details>
+                <summary>💻 Windows SmartScreen предупреждает о неизвестном издателе при запуске .exe</summary>
+                <p>Индивидуальные разработчики с открытым исходным кодом не покупают дорогие корпоративные сертификаты Microsoft. Нажмите «Подробнее» (More info) → «Выполнить в любом случае» (Run anyway). Весь исходный код открыт на GitHub.</p>
+            </details>
+
+            <details>
+                <summary>📦 Как правильно распаковать и запустить программу?</summary>
+                <p>Скачайте архив с релизом, распакуйте папку в любое удобное место (например, на Рабочий стол или диск D) и запустите файл <b>.exe</b>. Не удаляйте соседнюю папку <b>_internal</b> — в ней находятся библиотеки программы.</p>
+            </details>
+
+            <details>
+                <summary>🔐 Что делать, если сайт просит «Подтвердите, что вы не бот» (cookies.txt)?</summary>
+                <p>В Настройках приложения можно подключить свой файл <b>cookies.txt</b>, экспортированный из браузера. После этого скачивание с авторизацией заработает без ограничений.</p>
+            </details>
+        </section>
+
+        <section id="feedback" class="feedback-box">
+            <h2>Предложить идею или сообщить о проблеме</h2>
+            <p>Нашли баг или хотите предложить функцию для следующего обновления? Создайте обращение в разделе GitHub Issues — автор увидит его напрямую.</p>
+            <a class="btn btn-primary" href="https://github.com/Marden-dotcom/Downloader/issues/new" target="_blank">💬 Написать разработчику (GitHub Issues)</a>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            Разработчик: <a href="https://github.com/Marden-dotcom" target="_blank">Marden-dotcom</a> •
+            <a href="https://github.com/Marden-dotcom/Downloader" target="_blank">Исходный код на GitHub</a>
+        </div>
+    </footer>
+
+    <div id="lightbox" onclick="this.style.display='none'">
+        <img id="lightbox-img" src="" alt="Просмотр">
+    </div>
+
+    <script>
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+
+        fetch("https://api.github.com/repos/Marden-dotcom/Downloader/releases/latest")
+            .then(r => r.ok ? r.json() : null)
+            .then(rel => {
+                if (!rel) return;
+                const tag = rel.tag_name || "";
+                if (tag) document.getElementById("win-ver-badge").textContent = tag;
+                for (const a of (rel.assets || [])) {
+                    const name = (a.name || "").toLowerCase();
+                    const mb = a.size ? `(${(a.size / 1048576).toFixed(1)} МБ)` : "";
+                    if (name.endsWith(".zip") || name.endsWith(".exe")) {
+                        document.getElementById("hero-win-btn").href = a.browser_download_url;
+                        document.getElementById("card-win-btn").href = a.browser_download_url;
+                        document.getElementById("card-win-btn").textContent = `⬇ Скачать для Windows ${mb}`;
+                        break;
+                    }
+                }
+            })
+            .catch(() => {});
+    </script>
+</body>
+</html>
